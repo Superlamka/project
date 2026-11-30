@@ -33,36 +33,40 @@ import { WorkService } from '../services/work.service';
 })
 export class Tab1Page {
 
-  works$ = this.workService.works$;
+  works$ = this.workService.myPublishedWorks$;
 
   constructor(
     private workService: WorkService,
     private alertController: AlertController
   ) {}
 
-  onWorkPublished(event: {
+  async onWorkPublished(event: {
     description: string;
     category: WorkCategory;
-  }): void {
-    this.workService.addWork(event.description, event.category);
+  }): Promise<void> {
+    try {
+      await this.workService.addWork(event.description, event.category);
+    } catch {
+      await this.showError('Your work could not be published. Please try again.');
+    }
   }
 
 
-  onWorkUpdated(
+  async onWorkUpdated(
     update: { id: string; description: string }
-  ): void {
-
-    this.workService.updateWork(
-      update.id,
-      update.description
-    );
+  ): Promise<void> {
+    try {
+      await this.workService.updateWork(update.id, update.description);
+    } catch {
+      await this.showError('Your work could not be updated. Please try again.');
+    }
   }
 
   async confirmDelete(workId: string): Promise<void> {
 
     const alert = await this.alertController.create({
       header: 'Delete work?',
-      message: 'Are you sure you want to delete this work and all its responses?',
+      message: 'This will remove the work from Browse. Existing responses will remain private to their artisans.',
       buttons: [
         {
           text: 'Cancel',
@@ -72,12 +76,23 @@ export class Tab1Page {
           text: 'Delete',
           role: 'destructive',
           handler: () => {
-            this.workService.deleteWork(workId);
+            void this.workService.deleteWork(workId).catch(() =>
+              this.showError('Your work could not be deleted. Please try again.'),
+            );
           }
         }
       ]
     });
 
+    await alert.present();
+  }
+
+  private async showError(message: string): Promise<void> {
+    const alert = await this.alertController.create({
+      header: 'Something went wrong',
+      message,
+      buttons: ['OK'],
+    });
     await alert.present();
   }
 }

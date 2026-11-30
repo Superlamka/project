@@ -7,7 +7,7 @@
 <ion-content class="ion-padding">
   <h2>Browse published work</h2>
 
-  <ng-container *ngIf="works$ | async as works">
+  <ng-container *ngIf="browseData$ | async as data">
     <div class="category-filters">
       <ion-button
         size="small"
@@ -25,21 +25,23 @@
       </ion-button>
     </div>
 
-    <ion-list *ngIf="works.length === 0">
+    <ion-list *ngIf="data.works.length === 0">
       <ion-item>
         <ion-label color="medium">No work has been published yet.</ion-label>
       </ion-item>
     </ion-list>
 
     <p
-      *ngIf="works.length > 0 && getVisibleWorks(works).length === 0"
+      *ngIf="data.works.length > 0 && getVisibleWorks(data.works).length === 0"
       class="empty-state">
       No work has been published in this category.
     </p>
 
-    <div *ngFor="let work of getVisibleWorks(works)">
+    <div *ngFor="let work of getVisibleWorks(data.works)">
       <app-work-card
         [work]="work"
+        [myResponse]="work.myResponse"
+        [canRespond]="data.profile?.role === 'artisan'"
         (responseSubmitted)="onResponseSubmitted(work.id, $event)">
       </app-work-card>
     </div>

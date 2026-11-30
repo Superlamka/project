@@ -1,6 +1,8 @@
 
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { AlertController } from '@ionic/angular';
+import { combineLatest, map } from 'rxjs';
 
 import {
   IonHeader,
@@ -9,7 +11,8 @@ import {
   IonContent,
   IonList,
   IonItem,
-  IonLabel
+  IonLabel,
+  IonButton
 } from '@ionic/angular';
 
 import { WorkService } from '../services/work.service';
@@ -17,8 +20,10 @@ import { WorkCardComponent, ResponseSubmission } from '../components/work-card/w
 import {
   Work,
   WorkCategory,
+  WorkResponse,
   WORK_CATEGORIES
 } from '../models/work.model';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-tab2',
@@ -33,36 +38,57 @@ import {
     IonList,
     IonItem,
     IonLabel,
-    WorkCardComponent
+    WorkCardComponent,
+    IonButton
   ]
 })
 export class Tab2Page {
 
-  works$ = this.workService.works$;
+  readonly browseData$ = combineLatest({
+    works: this.workService.publishedWorks$,
+    responses: this.workService.myResponses$,
+    profile: this.authService.profile$,
+  }).pipe(
+    map(({ works, responses, profile }) => ({
+      works: works.map((work) => ({
+        ...work,
+        myResponse: responses.find((response) => response.workId === work.id) ?? null,
+      })),
+      profile,
+    })),
+  );
 
   readonly categories = WORK_CATEGORIES;
   selectedCategory: WorkCategory | 'all' = 'all';
 
 
-  constructor(private workService: WorkService) {}
+  constructor(
+    private readonly workService: WorkService,
+    private readonly authService: AuthService,
+    private readonly alertController: AlertController,
+  ) {}
 
-  onResponseSubmitted(
+  async onResponseSubmitted(
     workId: string,
     response: ResponseSubmission
-  ): void {
-
-    this.workService.addResponse(
-      workId,
-      response.message,
-      response.contactInfo
-    );
+  ): Promise<void> {
+    try {
+      await this.workService.addResponse(workId, response.message, response.contactInfo);
+    } catch {
+      const alert = await this.alertController.create({
+        header: 'Response not sent',
+        message: 'Your response could not be sent. Please try again.',
+        buttons: ['OK'],
+      });
+      await alert.present();
+    }
   }
 
   selectCategory(category: WorkCategory | 'all'): void {
     this.selectedCategory = category;
   }
 
-  getVisibleWorks(works: Work[]): Work[] {
+  getVisibleWorks(works: Array<Work & { myResponse: WorkResponse | null }>): Array<Work & { myResponse: WorkResponse | null }> {
     if (this.selectedCategory === 'all') {
       return works;
     }

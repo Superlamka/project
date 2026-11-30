@@ -22,12 +22,8 @@
       {{ work.description }}
     </p>
 
-    <p class="response-count">
-      {{ work.responses.length }}
-      response(s)
-    </p>
-
     <ion-button
+      *ngIf="canRespond && !myResponse"
       expand="block"
       fill="outline"
       (click)="toggleResponseForm()">
@@ -37,7 +33,7 @@
     </ion-button>
 
     <!-- Inline response form -->
-    <div *ngIf="showResponseForm" class="response-form">
+    <div *ngIf="canRespond && showResponseForm && !myResponse" class="response-form">
 
       <h3>Respond to this work</h3>
 
@@ -73,26 +69,11 @@
     </div>
 
     <!-- Existing responses -->
-    <div *ngIf="work.responses.length > 0" class="responses">
-
-      <h3>Artisan responses</h3>
-
-      <div
-        *ngFor="let response of work.responses"
-        class="response-item">
-
-        <p>{{ response.message }}</p>
-
-        <p class="contact-info">
-          Contact: {{ response.contactInfo }}
-        </p>
-
-        <p class="response-date">
-          {{ response.createdAt | date:'medium' }}
-        </p>
-
-      </div>
-
+    <div *ngIf="canRespond && myResponse" class="responses">
+      <h3>Your response</h3>
+      <p>{{ myResponse.message }}</p>
+      <p class="contact-info">Contact: {{ myResponse.contactInfo }}</p>
+      <p class="response-date">{{ myResponse.createdAt | date:'medium' }}</p>
     </div>
 
   </ion-card-content>

@@ -1,0 +1,25 @@
+.auth-content {
+  --background: var(--ion-color-light);
+  display: flex;
+}
+
+.auth-card {
+  width: min(100% - 32px, 460px);
+  margin: 12vh auto 0;
+  padding: 8px;
+  border-radius: 18px;
+  box-shadow: 0 16px 48px rgb(22 46 79 / 12%);
+}
+
+ion-item {
+  --padding-start: 0;
+  margin-bottom: 12px;
+}
+
+.submit-button {
+  margin-top: 24px;
+}
+
+.error-message {
+  margin: 12px 0 0;
+}

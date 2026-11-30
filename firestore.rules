@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isCustomer() {
+      return signedIn() && userRole() == 'customer';
+    }
+
+    function isArtisan() {
+      return signedIn() && userRole() == 'artisan';
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role in ['customer', 'artisan'];
+      // The selected role is immutable from the client after registration.
+      allow update, delete: if false;
+    }
+
+    match /works/{workId} {
+      allow read: if signedIn()
+        && (resource.data.published == true || resource.data.ownerId == request.auth.uid);
+
+      allow create: if isCustomer()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.published == true
+        && request.resource.data.keys().hasOnly([
+          'ownerId', 'description', 'category', 'published', 'createdAt'
+        ])
+        && request.resource.data.description is string
+        && request.resource.data.category is string
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isCustomer()
+        && resource.data.ownerId == request.auth.uid
+        && (
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['description'])
+            && request.resource.data.description is string)
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['published'])
+            && request.resource.data.published == false)
+        );
+
+      allow delete: if isCustomer() && resource.data.ownerId == request.auth.uid;
+
+      match /responses/{artisanId} {
+        allow read: if isArtisan()
+          && request.auth.uid == artisanId
+          && resource.data.artisanId == request.auth.uid;
+
+        allow create: if isArtisan()
+          && request.auth.uid == artisanId
+          && request.resource.data.artisanId == request.auth.uid
+          && request.resource.data.keys().hasOnly([
+            'artisanId', 'message', 'contactInfo', 'createdAt'
+          ])
+          && request.resource.data.message is string
+          && request.resource.data.contactInfo is string
+          && request.resource.data.createdAt == request.time
+          && get(/databases/$(database)/documents/works/$(workId)).data.published == true
+          && get(/databases/$(database)/documents/works/$(workId)).data.ownerId != request.auth.uid;
+
+        allow update, delete: if false;
+      }
+    }
+  }
+}

@@ -15,7 +15,7 @@ import {
   IonInput
 } from '@ionic/angular';
 
-import { Work } from '../../models/work.model';
+import { Work, WorkResponse } from '../../models/work.model';
 
 export interface ResponseSubmission {
   message: string;
@@ -44,6 +44,8 @@ export interface ResponseSubmission {
 export class WorkCardComponent {
 
   @Input() work!: Work;
+  @Input() canRespond = false;
+  @Input() myResponse: WorkResponse | null = null;
 
   @Output() responseSubmitted =
     new EventEmitter<ResponseSubmission>();

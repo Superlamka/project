@@ -11,14 +11,17 @@ export type WorkCategory = (typeof WORK_CATEGORIES)[number];
 
 export interface Work {
   id: string;
+  ownerId: string;
   description: string;
   category: WorkCategory;
   createdAt: Date;
-  responses: WorkResponse[];
+  published: boolean;
 }
 
 export interface WorkResponse {
   id: string;
+  workId: string;
+  artisanId: string;
   message: string;
   contactInfo: string;
   createdAt: Date;

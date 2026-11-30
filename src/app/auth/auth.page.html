@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Artisan Marketplace</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="auth-content">
+  <ion-card class="auth-card">
+    <ion-card-header>
+      <ion-card-title>{{ isRegistering ? 'Create your account' : 'Welcome back' }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form (ngSubmit)="submit()">
+        <ion-item>
+          <ion-label position="stacked">Email</ion-label>
+          <ion-input
+            [(ngModel)]="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Password</ion-label>
+          <ion-input
+            [(ngModel)]="password"
+            name="password"
+            type="password"
+            [attr.autocomplete]="isRegistering ? 'new-password' : 'current-password'"
+            minlength="6"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <ion-item *ngIf="isRegistering">
+          <ion-label position="stacked">I am a</ion-label>
+          <ion-select [(ngModel)]="role" name="role" interface="popover">
+            <ion-select-option value="customer">Customer</ion-select-option>
+            <ion-select-option value="artisan">Artisan</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-text color="danger" *ngIf="errorMessage">
+          <p class="error-message" role="alert">{{ errorMessage }}</p>
+        </ion-text>
+
+        <ion-button
+          class="submit-button"
+          type="submit"
+          expand="block"
+          [disabled]="isSubmitting || !email.trim() || password.length < 6">
+          {{ isSubmitting ? 'Please wait…' : (isRegistering ? 'Register' : 'Log in') }}
+        </ion-button>
+      </form>
+
+      <ion-button fill="clear" expand="block" (click)="toggleMode()" [disabled]="isSubmitting">
+        {{ isRegistering ? 'Already have an account? Log in' : 'New here? Create an account' }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

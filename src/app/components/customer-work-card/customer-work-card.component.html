@@ -24,10 +24,6 @@
         {{ work.description }}
       </p>
 
-      <p class="response-count">
-        {{ work.responses.length }} response(s)
-      </p>
-
       <div class="action-buttons">
 
         <ion-button
@@ -91,10 +87,6 @@
       </div>
 
     </div>
-
-    <p class="response-count" *ngIf="work.responses.length > 0">
-      This work has {{ work.responses.length }} artisan response(s).
-    </p>
 
   </ion-card-content>
 
