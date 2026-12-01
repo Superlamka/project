@@ -26,3 +26,7 @@ export interface WorkResponse {
   contactInfo: string;
   createdAt: Date;
 }
+
+export interface WorkWithResponses extends Work {
+  responses: WorkResponse[];
+}

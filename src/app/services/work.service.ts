@@ -13,10 +13,10 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
-import { Observable, defer, map, of, switchMap } from 'rxjs';
+import { Observable, combineLatest, defer, map, of, switchMap } from 'rxjs';
 import { firestore, firebaseAuth } from '../firebase';
 import { AuthService } from './auth.service';
-import { Work, WorkCategory, WorkResponse } from '../models/work.model';
+import { Work, WorkCategory, WorkResponse, WorkWithResponses } from '../models/work.model';
 
 @Injectable({
   providedIn: 'root'
@@ -28,6 +28,21 @@ export class WorkService {
       ? this.watchWorks('ownerId', user.uid).pipe(map((works) => works.filter((work) => work.published)))
       : of([]);
   });
+
+  readonly myPublishedWorksWithResponses$: Observable<WorkWithResponses[]> =
+    this.myPublishedWorks$.pipe(
+      switchMap((works) =>
+        works.length === 0
+          ? of([] as WorkWithResponses[])
+          : combineLatest(
+              works.map((work) =>
+                this.watchWorkResponses(work.id).pipe(
+                  map((responses): WorkWithResponses => ({ ...work, responses })),
+                ),
+              ),
+            ),
+      ),
+    );
 
   readonly publishedWorks$ = defer(() => this.watchWorks('published', true));
 
@@ -116,6 +131,33 @@ export class WorkService {
               createdAt: this.toDate(response['createdAt']),
             };
           });
+          subscriber.next(responses);
+        },
+        (error) => subscriber.error(error),
+      ),
+    );
+  }
+
+  private watchWorkResponses(workId: string): Observable<WorkResponse[]> {
+    const responsesCollection = collection(firestore, 'works', workId, 'responses');
+
+    return new Observable<WorkResponse[]>((subscriber) =>
+      onSnapshot(
+        responsesCollection,
+        (snapshot) => {
+          const responses = snapshot.docs
+            .map((responseSnapshot) => {
+              const response = responseSnapshot.data();
+              return {
+                id: responseSnapshot.id,
+                workId,
+                artisanId: response['artisanId'] as string,
+                message: response['message'] as string,
+                contactInfo: response['contactInfo'] as string,
+                createdAt: this.toDate(response['createdAt']),
+              };
+            })
+            .sort((left, right) => right.createdAt.getTime() - left.createdAt.getTime());
           subscriber.next(responses);
         },
         (error) => subscriber.error(error),

@@ -12,6 +12,41 @@
   margin: 15px 0;
 }
 
+.responses {
+  margin: 20px 0;
+}
+
+.responses h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.no-responses,
+.response-date {
+  color: var(--ion-color-medium);
+}
+
+.response-item {
+  padding: 12px;
+  margin-top: 10px;
+  background: var(--ion-color-light);
+  border-radius: 8px;
+}
+
+.response-message {
+  white-space: pre-wrap;
+}
+
+.contact-info {
+  font-weight: 500;
+}
+
+.response-date {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
 .edit-form {
   margin-top: 15px;
   padding: 15px;

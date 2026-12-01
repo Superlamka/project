@@ -78,10 +78,18 @@ service cloud.firestore {
         && resource.data.ownerId == request.auth.uid;
 
       match /responses/{artisanId} {
-        // Direct reads are limited to the artisan who owns this response.
-        allow read: if isArtisan()
-          && request.auth.uid == artisanId
-          && resource.data.artisanId == request.auth.uid;
+        // Artisans can read their own response; the work's customer can read
+        // all responses belonging to that work.
+        allow read: if (
+            isArtisan()
+            && request.auth.uid == artisanId
+            && resource.data.artisanId == request.auth.uid
+          ) || (
+            isCustomer()
+            && get(
+              /databases/$(database)/documents/works/$(workId)
+            ).data.ownerId == request.auth.uid
+          );
 
         allow create: if isArtisan()
           && request.auth.uid == artisanId

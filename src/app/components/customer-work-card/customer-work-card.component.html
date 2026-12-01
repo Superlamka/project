@@ -24,6 +24,20 @@
         {{ work.description }}
       </p>
 
+      <section class="responses" aria-label="Artisan responses">
+        <h3>Responses ({{ responses.length }})</h3>
+
+        <p *ngIf="responses.length === 0" class="no-responses">
+          No artisans have responded yet.
+        </p>
+
+        <article *ngFor="let response of responses" class="response-item">
+          <p class="response-message">{{ response.message }}</p>
+          <p class="contact-info">Contact: {{ response.contactInfo }}</p>
+          <p class="response-date">Received: {{ response.createdAt | date:'medium' }}</p>
+        </article>
+      </section>
+
       <div class="action-buttons">
 
         <ion-button

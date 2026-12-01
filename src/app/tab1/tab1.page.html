@@ -25,6 +25,7 @@
 
       <app-customer-work-card
         [work]="work"
+        [responses]="work.responses"
         (deleteRequested)="confirmDelete($event)"
         (updateRequested)="onWorkUpdated($event)">
       </app-customer-work-card>

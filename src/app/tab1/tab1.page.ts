@@ -33,7 +33,7 @@ import { WorkService } from '../services/work.service';
 })
 export class Tab1Page {
 
-  works$ = this.workService.myPublishedWorks$;
+  works$ = this.workService.myPublishedWorksWithResponses$;
 
   constructor(
     private workService: WorkService,
@@ -66,7 +66,7 @@ export class Tab1Page {
 
     const alert = await this.alertController.create({
       header: 'Delete work?',
-      message: 'This will remove the work from Browse. Existing responses will remain private to their artisans.',
+      message: 'This will remove the work from Browse. Existing responses will be retained with the archived work.',
       buttons: [
         {
           text: 'Cancel',

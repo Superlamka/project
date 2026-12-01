@@ -14,7 +14,7 @@ import {
   IonTextarea
 } from '@ionic/angular';
 
-import { Work } from '../../models/work.model';
+import { WorkResponse, Work } from '../../models/work.model';
 
 export interface WorkUpdate {
   id: string;
@@ -42,6 +42,8 @@ export interface WorkUpdate {
 export class CustomerWorkCardComponent {
 
   @Input() work!: Work;
+
+  @Input() responses: WorkResponse[] = [];
 
   @Output() deleteRequested = new EventEmitter<string>();
 
