@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -52,8 +52,8 @@ export class AuthPage {
   password = '';
   role: UserRole = 'customer';
   isRegistering = false;
-  isSubmitting = false;
-  errorMessage = '';
+  readonly isSubmitting = signal(false);
+  readonly errorMessage = signal('');
 
   constructor(
     private readonly authService: AuthService,
@@ -62,12 +62,12 @@ export class AuthPage {
 
   toggleMode(): void {
     this.isRegistering = !this.isRegistering;
-    this.errorMessage = '';
+    this.errorMessage.set('');
   }
 
   async submit(): Promise<void> {
-    this.errorMessage = '';
-    this.isSubmitting = true;
+    this.errorMessage.set('');
+    this.isSubmitting.set(true);
 
     try {
       if (this.isRegistering) {
@@ -78,9 +78,9 @@ export class AuthPage {
 
       await this.router.navigateByUrl('/tabs/tab2', { replaceUrl: true });
     } catch (error) {
-      this.errorMessage = this.getAuthErrorMessage(error);
+      this.errorMessage.set(this.getAuthErrorMessage(error));
     } finally {
-      this.isSubmitting = false;
+      this.isSubmitting.set(false);
     }
   }
 

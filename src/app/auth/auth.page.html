@@ -43,20 +43,20 @@
           </ion-select>
         </ion-item>
 
-        <ion-text color="danger" *ngIf="errorMessage">
-          <p class="error-message" role="alert">{{ errorMessage }}</p>
+        <ion-text color="danger" *ngIf="errorMessage()">
+          <p class="error-message" role="alert">{{ errorMessage() }}</p>
         </ion-text>
 
         <ion-button
           class="submit-button"
           type="submit"
           expand="block"
-          [disabled]="isSubmitting || !email.trim() || password.length < 6">
-          {{ isSubmitting ? 'Čekejte prosím…' : (isRegistering ? 'Registrovat se' : 'Přihlásit se') }}
+          [disabled]="isSubmitting() || !email.trim() || password.length < 6">
+          {{ isSubmitting() ? 'Čekejte prosím…' : (isRegistering ? 'Registrovat se' : 'Přihlásit se') }}
         </ion-button>
       </form>
 
-      <ion-button fill="clear" expand="block" (click)="toggleMode()" [disabled]="isSubmitting">
+      <ion-button fill="clear" expand="block" (click)="toggleMode()" [disabled]="isSubmitting()">
         {{ isRegistering ? 'Už máte účet? Přihlaste se' : 'Jste tu noví? Vytvořte si účet' }}
       </ion-button>
     </ion-card-content>
