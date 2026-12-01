@@ -15,7 +15,7 @@ import {
   IonInput
 } from '@ionic/angular';
 
-import { Work, WorkResponse } from '../../models/work.model';
+import { Work, WorkResponse, WORK_CATEGORY_LABELS } from '../../models/work.model';
 
 export interface ResponseSubmission {
   message: string;
@@ -42,6 +42,8 @@ export interface ResponseSubmission {
   ]
 })
 export class WorkCardComponent {
+
+  readonly categoryLabels = WORK_CATEGORY_LABELS;
 
   @Input() work!: Work;
   @Input() canRespond = false;

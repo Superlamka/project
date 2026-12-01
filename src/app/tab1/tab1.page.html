@@ -1,7 +1,7 @@
 
 <ion-header>
   <ion-toolbar>
-    <ion-title>Publish work</ion-title>
+    <ion-title>Zadat zakázku</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -13,12 +13,12 @@
   </app-publish-work>
 
   <!-- Customer's published work -->
-  <h2 class="section-title">My published work</h2>
+  <h2 class="section-title">Moje zakázky</h2>
 
   <ng-container *ngIf="works$ | async as works">
 
     <div *ngIf="works.length === 0" class="empty-state">
-      <p>You haven't published any work yet.</p>
+      <p>Zatím jste nezadali žádnou zakázku.</p>
     </div>
 
     <div *ngFor="let work of works">

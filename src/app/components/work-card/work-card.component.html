@@ -5,18 +5,18 @@
   <ion-card-header>
 
     <ion-card-title>
-      Work request
+      Zakázka
     </ion-card-title>
 
     <ion-label color="medium">
-      Published: {{ work.createdAt | date:'medium' }}
+      Zveřejněno: {{ work.createdAt | date:'medium' }}
     </ion-label>
 
   </ion-card-header>
 
   <ion-card-content>
 
-    <p class="work-category">Category: {{ work.category }}</p>
+    <p class="work-category">Kategorie: {{ categoryLabels[work.category] }}</p>
 
     <p class="work-description">
       {{ work.description }}
@@ -28,20 +28,20 @@
       fill="outline"
       (click)="toggleResponseForm()">
 
-      {{ showResponseForm ? 'Cancel' : 'Respond' }}
+      {{ showResponseForm ? 'Zrušit' : 'Odpovědět' }}
 
     </ion-button>
 
     <!-- Inline response form -->
     <div *ngIf="canRespond && showResponseForm && !myResponse" class="response-form">
 
-      <h3>Respond to this work</h3>
+      <h3>Odpověď na zakázku</h3>
 
       <ion-item>
         <ion-textarea
           [(ngModel)]="responseMessage"
           name="responseMessage"
-          placeholder="Describe how you can help..."
+          placeholder="Popište, s čím můžete pomoci..."
           rows="4"
           autoGrow="true">
         </ion-textarea>
@@ -52,7 +52,7 @@
           [(ngModel)]="contactInfo"
           name="contactInfo"
           type="text"
-          placeholder="Your email or phone number">
+          placeholder="Váš e-mail nebo telefonní číslo">
         </ion-input>
       </ion-item>
 
@@ -62,7 +62,7 @@
         (click)="submitResponse()"
         [disabled]="!responseMessage.trim() || !contactInfo.trim()">
 
-        Submit response
+        Odeslat odpověď
 
       </ion-button>
 
@@ -70,9 +70,9 @@
 
     <!-- Existing responses -->
     <div *ngIf="canRespond && myResponse" class="responses">
-      <h3>Your response</h3>
+      <h3>Vaše odpověď</h3>
       <p>{{ myResponse.message }}</p>
-      <p class="contact-info">Contact: {{ myResponse.contactInfo }}</p>
+      <p class="contact-info">Kontakt: {{ myResponse.contactInfo }}</p>
       <p class="response-date">{{ myResponse.createdAt | date:'medium' }}</p>
     </div>
 

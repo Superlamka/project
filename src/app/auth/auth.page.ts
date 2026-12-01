@@ -88,19 +88,19 @@ export class AuthPage {
     const code = (error as { code?: string })?.code;
     switch (code) {
       case 'auth/email-already-in-use':
-        return 'An account with this email already exists.';
+        return 'Účet s touto e-mailovou adresou již existuje.';
       case 'auth/invalid-email':
-        return 'Enter a valid email address.';
+        return 'Zadejte platnou e-mailovou adresu.';
       case 'auth/weak-password':
-        return 'Choose a password with at least 6 characters.';
+        return 'Zvolte heslo s alespoň 6 znaky.';
       case 'auth/invalid-credential':
       case 'auth/user-not-found':
       case 'auth/wrong-password':
-        return 'Email or password is incorrect.';
+        return 'E-mail nebo heslo není správné.';
       case 'auth/network-request-failed':
-        return 'Could not connect. Check your internet connection and try again.';
+        return 'Nelze se připojit. Zkontrolujte připojení k internetu a zkuste to znovu.';
       default:
-        return 'Authentication failed. Please try again.';
+        return 'Přihlášení se nezdařilo. Zkuste to znovu.';
     }
   }
 }

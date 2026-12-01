@@ -57,7 +57,7 @@ export class WorkService {
   async addWork(description: string, category: WorkCategory): Promise<void> {
     const user = firebaseAuth.currentUser;
     if (!user) {
-      throw new Error('You must be signed in to publish work.');
+      throw new Error('Pro zveřejnění zakázky se musíte přihlásit.');
     }
 
     await addDoc(collection(firestore, 'works'), {
@@ -72,7 +72,7 @@ export class WorkService {
   async addResponse(workId: string, message: string, contactInfo: string): Promise<void> {
     const user = firebaseAuth.currentUser;
     if (!user) {
-      throw new Error('You must be signed in to respond.');
+      throw new Error('Pro odeslání odpovědi se musíte přihlásit.');
     }
 
     // One response document per artisan/work also prevents duplicate submissions.

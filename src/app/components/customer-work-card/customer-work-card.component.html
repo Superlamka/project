@@ -4,11 +4,11 @@
   <ion-card-header>
 
     <ion-card-title>
-      My published work
+      Moje zakázka
     </ion-card-title>
 
     <ion-label color="medium">
-      Published: {{ work.createdAt | date:'medium' }}
+      Zveřejněno: {{ work.createdAt | date:'medium' }}
     </ion-label>
 
   </ion-card-header>
@@ -18,23 +18,23 @@
     <!-- Normal view -->
     <div *ngIf="!isEditing">
 
-      <p class="work-category">Category: {{ work.category }}</p>
+      <p class="work-category">Kategorie: {{ categoryLabels[work.category] }}</p>
 
       <p class="work-description">
         {{ work.description }}
       </p>
 
-      <section class="responses" aria-label="Artisan responses">
-        <h3>Responses ({{ responses.length }})</h3>
+      <section class="responses" aria-label="Odpovědi řemeslníků">
+        <h3>Odpovědi ({{ responses.length }})</h3>
 
         <p *ngIf="responses.length === 0" class="no-responses">
-          No artisans have responded yet.
+          Zatím neodpověděl žádný řemeslník.
         </p>
 
         <article *ngFor="let response of responses" class="response-item">
           <p class="response-message">{{ response.message }}</p>
-          <p class="contact-info">Contact: {{ response.contactInfo }}</p>
-          <p class="response-date">Received: {{ response.createdAt | date:'medium' }}</p>
+          <p class="contact-info">Kontakt: {{ response.contactInfo }}</p>
+          <p class="response-date">Doručeno: {{ response.createdAt | date:'medium' }}</p>
         </article>
       </section>
 
@@ -45,7 +45,7 @@
           expand="block"
           (click)="startEditing()">
 
-          Edit
+          Upravit
 
         </ion-button>
 
@@ -55,7 +55,7 @@
           expand="block"
           (click)="deleteWork()">
 
-          Delete
+          Smazat
 
         </ion-button>
 
@@ -66,12 +66,12 @@
     <!-- Editing view -->
     <div *ngIf="isEditing" class="edit-form">
 
-      <h3>Edit your work</h3>
+      <h3>Upravit zakázku</h3>
 
       <ion-item>
         <ion-textarea
           [(ngModel)]="editedDescription"
-          placeholder="Describe the work you need done..."
+          placeholder="Popište, jakou práci potřebujete..."
           rows="5"
           autoGrow="true">
         </ion-textarea>
@@ -84,7 +84,7 @@
           (click)="saveChanges()"
           [disabled]="!editedDescription.trim()">
 
-          Save changes
+          Uložit změny
 
         </ion-button>
 
@@ -94,7 +94,7 @@
           color="medium"
           (click)="cancelEditing()">
 
-          Cancel
+          Zrušit
 
         </ion-button>
 

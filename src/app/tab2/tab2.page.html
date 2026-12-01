@@ -1,11 +1,11 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Available work</ion-title>
+    <ion-title>Nabídka zakázek</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <h2>Browse published work</h2>
+  <h2>Prohlížet zveřejněné zakázky</h2>
 
   <ng-container *ngIf="browseData$ | async as data">
     <div class="category-filters">
@@ -13,7 +13,7 @@
         size="small"
         [fill]="selectedCategory === 'all' ? 'solid' : 'outline'"
         (click)="selectCategory('all')">
-        All
+        Vše
       </ion-button>
 
       <ion-button
@@ -21,20 +21,20 @@
         size="small"
         [fill]="selectedCategory === category ? 'solid' : 'outline'"
         (click)="selectCategory(category)">
-        {{ category }}
+        {{ categoryLabels[category] }}
       </ion-button>
     </div>
 
     <ion-list *ngIf="data.works.length === 0">
       <ion-item>
-        <ion-label color="medium">No work has been published yet.</ion-label>
+        <ion-label color="medium">Zatím nebyla zveřejněna žádná zakázka.</ion-label>
       </ion-item>
     </ion-list>
 
     <p
       *ngIf="data.works.length > 0 && getVisibleWorks(data.works).length === 0"
       class="empty-state">
-      No work has been published in this category.
+      V této kategorii zatím nejsou žádné zakázky.
     </p>
 
     <div *ngFor="let work of getVisibleWorks(data.works)">

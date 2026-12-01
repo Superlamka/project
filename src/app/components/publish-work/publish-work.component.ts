@@ -2,7 +2,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { WorkCategory, WORK_CATEGORIES } from '../../models/work.model';
+import { WorkCategory, WORK_CATEGORIES, WORK_CATEGORY_LABELS } from '../../models/work.model';
 
 import {
   IonItem,
@@ -35,6 +35,7 @@ export class PublishWorkComponent {
     }>();
 
   readonly categories = WORK_CATEGORIES;
+  readonly categoryLabels = WORK_CATEGORY_LABELS;
   workDescription = '';
   selectedCategory: WorkCategory | null = null;
 

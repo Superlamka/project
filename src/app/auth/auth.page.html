@@ -1,19 +1,19 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Artisan Marketplace</ion-title>
+    <ion-title>Řemeslnické tržiště</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="auth-content">
   <ion-card class="auth-card">
     <ion-card-header>
-      <ion-card-title>{{ isRegistering ? 'Create your account' : 'Welcome back' }}</ion-card-title>
+      <ion-card-title>{{ isRegistering ? 'Vytvořit účet' : 'Vítejte zpět' }}</ion-card-title>
     </ion-card-header>
 
     <ion-card-content>
       <form (ngSubmit)="submit()">
         <ion-item>
-          <ion-label position="stacked">Email</ion-label>
+          <ion-label position="stacked">E-mail</ion-label>
           <ion-input
             [(ngModel)]="email"
             name="email"
@@ -24,7 +24,7 @@
         </ion-item>
 
         <ion-item>
-          <ion-label position="stacked">Password</ion-label>
+          <ion-label position="stacked">Heslo</ion-label>
           <ion-input
             [(ngModel)]="password"
             name="password"
@@ -36,10 +36,10 @@
         </ion-item>
 
         <ion-item *ngIf="isRegistering">
-          <ion-label position="stacked">I am a</ion-label>
+          <ion-label position="stacked">Jsem</ion-label>
           <ion-select [(ngModel)]="role" name="role" interface="popover">
-            <ion-select-option value="customer">Customer</ion-select-option>
-            <ion-select-option value="artisan">Artisan</ion-select-option>
+            <ion-select-option value="customer">Zákazník</ion-select-option>
+            <ion-select-option value="artisan">Řemeslník</ion-select-option>
           </ion-select>
         </ion-item>
 
@@ -52,12 +52,12 @@
           type="submit"
           expand="block"
           [disabled]="isSubmitting || !email.trim() || password.length < 6">
-          {{ isSubmitting ? 'Please wait…' : (isRegistering ? 'Register' : 'Log in') }}
+          {{ isSubmitting ? 'Čekejte prosím…' : (isRegistering ? 'Registrovat se' : 'Přihlásit se') }}
         </ion-button>
       </form>
 
       <ion-button fill="clear" expand="block" (click)="toggleMode()" [disabled]="isSubmitting">
-        {{ isRegistering ? 'Already have an account? Log in' : 'New here? Create an account' }}
+        {{ isRegistering ? 'Už máte účet? Přihlaste se' : 'Jste tu noví? Vytvořte si účet' }}
       </ion-button>
     </ion-card-content>
   </ion-card>

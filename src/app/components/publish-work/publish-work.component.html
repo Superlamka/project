@@ -1,16 +1,17 @@
-<h2>Describe the work you need done</h2>
+<h2>Popište, jakou práci potřebujete</h2>
 
 <ion-item>
   <ion-select
     [(ngModel)]="selectedCategory"
     name="category"
-    label="Category"
-    placeholder="Choose a category"
-    interface="popover">
+    label="Kategorie"
+    placeholder="Vyberte kategorii"
+    interface="popover"
+    cancelText="Zrušit">
     <ion-select-option
       *ngFor="let category of categories"
       [value]="category">
-      {{ category }}
+      {{ categoryLabels[category] }}
     </ion-select-option>
   </ion-select>
 </ion-item>
@@ -19,7 +20,7 @@
   <ion-textarea
     [(ngModel)]="workDescription"
     name="description"
-    placeholder="Example: I need someone to repair my bathroom..."
+    placeholder="Například: Potřebuji opravit koupelnu..."
     rows="6"
     autoGrow="true">
   </ion-textarea>
@@ -30,5 +31,5 @@
   class="ion-margin-top"
   (click)="publishWork()"
   [disabled]="!workDescription.trim() || !selectedCategory">
-  Publish work
+  Zveřejnit zakázku
 </ion-button>

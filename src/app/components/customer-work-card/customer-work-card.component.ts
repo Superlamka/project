@@ -14,7 +14,7 @@ import {
   IonTextarea
 } from '@ionic/angular';
 
-import { WorkResponse, Work } from '../../models/work.model';
+import { WorkResponse, Work, WORK_CATEGORY_LABELS } from '../../models/work.model';
 
 export interface WorkUpdate {
   id: string;
@@ -40,6 +40,8 @@ export interface WorkUpdate {
   ]
 })
 export class CustomerWorkCardComponent {
+
+  readonly categoryLabels = WORK_CATEGORY_LABELS;
 
   @Input() work!: Work;
 

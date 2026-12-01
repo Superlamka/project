@@ -47,7 +47,7 @@ export class Tab1Page {
     try {
       await this.workService.addWork(event.description, event.category);
     } catch {
-      await this.showError('Your work could not be published. Please try again.');
+      await this.showError('Zakázku se nepodařilo zveřejnit. Zkuste to znovu.');
     }
   }
 
@@ -58,26 +58,26 @@ export class Tab1Page {
     try {
       await this.workService.updateWork(update.id, update.description);
     } catch {
-      await this.showError('Your work could not be updated. Please try again.');
+      await this.showError('Zakázku se nepodařilo upravit. Zkuste to znovu.');
     }
   }
 
   async confirmDelete(workId: string): Promise<void> {
 
     const alert = await this.alertController.create({
-      header: 'Delete work?',
-      message: 'This will remove the work from Browse. Existing responses will be retained with the archived work.',
+      header: 'Smazat zakázku?',
+      message: 'Zakázka zmizí z nabídky. Stávající odpovědi zůstanou u archivované zakázky.',
       buttons: [
         {
-          text: 'Cancel',
+          text: 'Zrušit',
           role: 'cancel'
         },
         {
-          text: 'Delete',
+          text: 'Smazat',
           role: 'destructive',
           handler: () => {
             void this.workService.deleteWork(workId).catch(() =>
-              this.showError('Your work could not be deleted. Please try again.'),
+              this.showError('Zakázku se nepodařilo smazat. Zkuste to znovu.'),
             );
           }
         }
@@ -89,9 +89,9 @@ export class Tab1Page {
 
   private async showError(message: string): Promise<void> {
     const alert = await this.alertController.create({
-      header: 'Something went wrong',
+      header: 'Něco se pokazilo',
       message,
-      buttons: ['OK'],
+      buttons: ['Rozumím'],
     });
     await alert.present();
   }

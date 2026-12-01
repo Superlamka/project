@@ -34,9 +34,9 @@ export class TabsPage {
       await this.router.navigateByUrl('/auth', { replaceUrl: true });
     } catch {
       const alert = await this.alertController.create({
-        header: 'Could not log out',
-        message: 'Please try again.',
-        buttons: ['OK'],
+        header: 'Odhlášení se nezdařilo',
+        message: 'Zkuste to znovu.',
+        buttons: ['Rozumím'],
       });
       await alert.present();
     }

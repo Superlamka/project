@@ -21,7 +21,8 @@ import {
   Work,
   WorkCategory,
   WorkResponse,
-  WORK_CATEGORIES
+  WORK_CATEGORIES,
+  WORK_CATEGORY_LABELS
 } from '../models/work.model';
 import { AuthService } from '../services/auth.service';
 
@@ -59,6 +60,7 @@ export class Tab2Page {
   );
 
   readonly categories = WORK_CATEGORIES;
+  readonly categoryLabels = WORK_CATEGORY_LABELS;
   selectedCategory: WorkCategory | 'all' = 'all';
 
 
@@ -76,9 +78,9 @@ export class Tab2Page {
       await this.workService.addResponse(workId, response.message, response.contactInfo);
     } catch {
       const alert = await this.alertController.create({
-        header: 'Response not sent',
-        message: 'Your response could not be sent. Please try again.',
-        buttons: ['OK'],
+        header: 'Odpověď nebyla odeslána',
+        message: 'Odpověď se nepodařilo odeslat. Zkuste to znovu.',
+        buttons: ['Rozumím'],
       });
       await alert.present();
     }
